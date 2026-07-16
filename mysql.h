@@ -9,8 +9,13 @@ class mysql:public QObject
 {
     Q_OBJECT
 public:
-    explicit mysql(QObject*parent = nullptr);//初始化连接数据库
+
     mysql &operator = (const mysql&other) = delete;
+    static mysql*get_mysql_db()
+    {
+        static mysql *instance = new mysql();
+        return instance;
+    }
     ~mysql();
     void mysql_init();//读取json初始化连接
     bool Is_connection();
@@ -36,7 +41,9 @@ public slots:
    // void cord_acc();
    //  void parking_dec();
 private:
-    QSqlDatabase _db;
+ explicit mysql(QObject*parent = nullptr);//初始化连接数据库
+private:
+     QSqlDatabase _db;
 
 };
 

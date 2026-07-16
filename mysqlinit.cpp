@@ -1,11 +1,11 @@
 #include "mysqlinit.h"
 
 mysqlInit::mysqlInit(QObject* parent) {
-    _mysql =new mysql();
+    _mysql =mysql::get_mysql_db();
      qDebug()<<"Init connection successful!";
 }
 mysqlInit::~mysqlInit(){
-    delete _mysql;
+
 }
 void mysqlInit::create_Customers_Table() {
     QString queryString = QString(

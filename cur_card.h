@@ -2,6 +2,7 @@
 #define CUR_CARD_H
 #include "basic_page.h"
 #include <QSqlTableModel>
+#include "mysql.h"
 class Ui_cur_card;
 class cur_card : public basic_page
 {
@@ -13,6 +14,9 @@ public:
 private:
     Ui_cur_card* ui;
     QSqlTableModel* _model;
+    mysql * _mysql;
+private:
+
     void initModel();
     void init_table();
 private slots:

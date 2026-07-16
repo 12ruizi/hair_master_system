@@ -50,6 +50,7 @@ void cur_card::initModel()
 {
     _model = new QSqlTableModel(this);
     _model->setTable("v_member_summary");
+
     _model->setHeaderData(_model->fieldIndex("name"), Qt::Horizontal, "客户姓名");
     _model->setHeaderData(_model->fieldIndex("phone"), Qt::Horizontal, "手机号");
     _model->setHeaderData(_model->fieldIndex("cut_count"), Qt::Horizontal, "剪发剩余次数");
@@ -174,6 +175,13 @@ void cur_card::on_btnAdd_clicked()
     onPageShow();
 }
 
+//新增会员操作；
+//void add_vip(QString name ,QString number,)
+
+
+
+
+
 // 扣费充值弹窗
 void cur_card::on_btnConsume_clicked()
 {
@@ -196,8 +204,7 @@ void cur_card::on_btnConsume_clicked()
     lay->setSpacing(12);
 
     QComboBox* cbxOpt = new QComboBox;
-    cbxOpt->addItem("剪发扣次", 1);
-    cbxOpt->addItem("烫染扣次", 3);
+    cbxOpt->addItem("剪发/消费", 1);
     cbxOpt->addItem("储值充值", 2);
     lay->addWidget(new QLabel("操作类型"));
     lay->addWidget(cbxOpt);

@@ -8,11 +8,12 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-
-    _mysql = new mysql(this);
-
+    _mysql =  mysql::get_mysql_db();
+    if(_mysql==nullptr)
+    {
+        qDebug()<<"_mysql初始化失败____mainWindow.cpp";
+    }
     ui->stackedWidget->setCurrentIndex(0);
-
     // 左侧导航树宽度限制
      // 锁定左侧树最小最大宽度
     ui->treeWidget->setMinimumWidth(200);
@@ -21,16 +22,9 @@ MainWindow::MainWindow(QWidget *parent)
     ui->treeWidget->setSelectionMode(QAbstractItemView::SingleSelection);
   ui->treeWidget->setIndentation(18);
     initTreeMenu();
-
     connect(ui->treeWidget, &QTreeWidget::itemClicked,
             this, &MainWindow::onTreeItemClicked);
-
-
     this->resize(1550, 900);
-
-
-
-
 }
 
 void MainWindow::initTreeMenu()
