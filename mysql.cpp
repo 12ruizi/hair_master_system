@@ -126,17 +126,6 @@ bool mysql::execute_bool(QString createsql)
 
 
 
-//业务函数 减发卡的次数减1，新的用户添加，旧的用户重新冲卡（直接复用旧数据 剩余次数+10）
-         //会员卡 会员卡充值  会员卡
-
-// void mysql::new_user();
-// void mysql::card_acc(int number){}
-// void mysql::card_dec(int number){}
-// void mysql::vip_card_acc(int number,int money){};
-// void mysql::vio_card_dec(int number,int money){};
-
-
-
 
 
 

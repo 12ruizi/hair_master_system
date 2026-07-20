@@ -7,30 +7,32 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    add_user_dialog.cpp \
     basic_page.cpp \
     cur_card.cpp \
+    homepage.cpp \
     init_file.cpp \
     login.cpp \
     main.cpp \
     mainwindow.cpp \
+    memberservice.cpp \
     mysql.cpp \
     mysqlinit.cpp
 
 HEADERS += \
-    add_user_dialog.h \
     basic_page.h \
     cur_card.h \
+    homepage.h \
     init_file.h \
     login.h \
     mainwindow.h \
+    memberservice.h \
     mysql.h \
     mysqlinit.h
 
 FORMS += \
-    add_user_dialog.ui \
     basic_page.ui \
     cur_card.ui \
+    homepage.ui \
     init_file.ui \
     login.ui \
     mainwindow.ui

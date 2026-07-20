@@ -14,7 +14,6 @@ Init_file::Init_file(QWidget *parent)
 Init_file::~Init_file()
 {
     delete ui;
-    delete _mysql;
     delete _Init;
     delete _list;
 }
@@ -22,7 +21,7 @@ Init_file::~Init_file()
 //保存json完文件夹之后 ，初始化连接（看连接是否成功）
 bool Init_file::File_MySQLInit()
 {
-    _mysql = new mysql;
+    _mysql = mysql::get_mysql_db();//获得全局唯一实例
     if(_mysql->Is_connection())
     {
         qDebug()<<"数据库连接成功";
@@ -47,14 +46,12 @@ bool Init_file::File_MySQLInit()
     editList->append("初始化会员卡信息完成");
     _Init->create_Consume_Logs();
     editList->append("初始化会员消费信息完成");
-    _Init->create_curCard_view();
-    editList->append("初始化会员视图信息完成");
-
+    // _Init->create_curCard_view();
+    // editList->append("初始化会员视图信息完成");
     editList->close();
     delete editList;
     return _mysql->execute_bool("select *from Customers");
 }
-
 
 void Init_file::save_json(Init_file::InitMySqlFileList*list)
 {

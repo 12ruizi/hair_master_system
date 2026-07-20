@@ -1,11 +1,11 @@
 #include "mysqlinit.h"
 
 mysqlInit::mysqlInit(QObject* parent) {
-    _mysql =new mysql();
+    _mysql =mysql::get_mysql_db();
      qDebug()<<"Init connection successful!";
 }
 mysqlInit::~mysqlInit(){
-    delete _mysql;
+
 }
 void mysqlInit::create_Customers_Table() {
     QString queryString = QString(
@@ -33,9 +33,8 @@ void mysqlInit::create_MemberAccounts_Table()
         "CREATE TABLE IF NOT EXISTS `member_accounts` ("
         "`account_id` INT AUTO_INCREMENT PRIMARY KEY COMMENT '账户唯一编号', "
         "`customer_id` INT NOT NULL COMMENT '关联的客户编号', "
-        "`card_type` TINYINT UNSIGNED NOT NULL COMMENT '卡类型: 1-剪发次卡, 2-储值会员卡, 3-烫染卡, 4-洗护卡', "
-        "`remaining_count` INT DEFAULT 0 COMMENT '剩余次数(仅次卡/套餐卡使用)', "
-        "`balance` DECIMAL(10, 2) DEFAULT 0.00 COMMENT '账户余额(仅储值卡使用)', "
+        "`card_type` TINYINT UNSIGNED NOT NULL COMMENT '卡类型: 1-剪发卡, 2-储值会员卡', "
+        "`value` DECIMAL(10, 2) DEFAULT 0.00 COMMENT '通用值(次数或余额)', "
         "`last_consume_date` DATETIME DEFAULT NULL COMMENT '最近一次消费时间', "
         "FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`) ON DELETE CASCADE ON UPDATE CASCADE"
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='会员卡账户表';"
@@ -49,15 +48,20 @@ void mysqlInit::create_MemberAccounts_Table()
 }
 void mysqlInit::create_Consume_Logs()
 {
-    QString queryString = QString ("CREATE TABLE IF NOT EXISTS `consume_logs` ("
-                  "`log_id` INT AUTO_INCREMENT PRIMARY KEY COMMENT '流水唯一编号', "
-                  "`account_id` INT NOT NULL COMMENT '关联的账户编号', "
-                  "`consume_date` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '消费发生的时间', "
-                  "`consume_amount` DECIMAL(10, 2) DEFAULT 0.00 COMMENT '本次消费金额', "
-                  "`remark` VARCHAR(255) DEFAULT NULL COMMENT '备注(如: 洗剪吹, 烫染套餐)', "
-                  "FOREIGN KEY (`account_id`) REFERENCES `member_accounts`(`account_id`) ON DELETE CASCADE ON UPDATE CASCADE, "
-                  "INDEX `idx_consume_date` (`consume_date`) COMMENT '为消费时间建立索引'"
-                  ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='消费流水记录表';");
+    QString queryString = R"(
+        CREATE TABLE IF NOT EXISTS consume_logs (
+            log_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '日志主键',
+            customer_id INT NOT NULL COMMENT '关联客户ID',
+            card_type TINYINT UNSIGNED NOT NULL COMMENT '卡类型: 1-剪发卡, 2-储值会员卡',
+            consume_type TINYINT NOT NULL COMMENT '操作类型: 0-消费, 1-充值',
+            consume_amount DECIMAL(10,2) NOT NULL COMMENT '本次操作金额/次数',
+            consume_date DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
+            remark VARCHAR(255) NULL COMMENT '备注信息',
+            INDEX idx_customer (customer_id),
+            FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+            ON DELETE CASCADE ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='客户消费操作流水日志';
+    )";
     if(!_mysql->execute(queryString).exec()) //执行创建表格语句
     {
         qDebug()<<"Consume_Logs_table create error";
@@ -68,7 +72,7 @@ void mysqlInit::create_Consume_Logs()
     }
 
 }
-void mysqlInit::create_curCard_view()
+/*oid mysqlInit::create_curCard_view()
 {
     QString sql = R"(
 CREATE OR REPLACE VIEW v_customer_cards AS
@@ -97,7 +101,7 @@ GROUP BY c.customer_id, c.name, c.phone
         qDebug() << "curCard_view_create_success";
     }
 
-}
+}*/
 
 ///如果点击最近消费会弹出改用户最近的消费log;用dilog 方式 model +view方式，就是查看完就消失，
 ///

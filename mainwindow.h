@@ -20,13 +20,18 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
+     QTreeWidget* getTreeWidget();
+    void  Register_mainW_treeItem(QTreeWidgetItem* parentNode,
+                                 const QString& menuText,
+                                 const QString& routeId,
+                                 std::function<basic_page*(QWidget*)> pageCreator);
 private:
-     basic_page* getOrCreatePage(const QString &pageName);
-void initTreeMenu();
+    basic_page* getOrCreatePage(const QString &pageName);
+    void initTreeMenu();
 
 
 private slots:
-     void onTreeItemClicked(QTreeWidgetItem *item);
+    void onTreeItemClicked(QTreeWidgetItem *item);
 
 private:
     Ui::MainWindow *ui;
