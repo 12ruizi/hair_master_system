@@ -33,7 +33,6 @@ void MainWindow::initTreeMenu()
     // 开启整行选中导航树
     ui->treeWidget->setSelectionBehavior(QAbstractItemView::SelectRows);
     ui->treeWidget->setSelectionMode(QAbstractItemView::SingleSelection);
-
     // 一级分类：会员管理
     QTreeWidgetItem* rootMember = new QTreeWidgetItem(ui->treeWidget);
     rootMember->setText(0, "会员管理");
@@ -53,20 +52,12 @@ void MainWindow::onTreeItemClicked(QTreeWidgetItem *item)
 {
     QString routeTag = item->data(0, Qt::UserRole).toString();
 
-    // 一级根分类root_ 开头，仅折叠菜单，不跳转页面
-    if (routeTag.startsWith("root_"))
-    {
-        item->setExpanded(!item->isExpanded());
-        return;
-    }
-
-    // 无合法路由直接返回
+      // 无合法路由直接返回
     if (routeTag.isEmpty())
     {
         qDebug() << "无绑定路由，无法跳转";
         return;
     }
-
     basic_page* targetPage = getOrCreatePage(routeTag);
     if (targetPage)
     {
@@ -85,6 +76,9 @@ void MainWindow::Register_mainW_treeItem(QTreeWidgetItem* parentNode,
     subItem->setText(0, menuText);
     subItem->setData(0, Qt::UserRole, routeId);
     m_factoryMap[routeId] = pageCreator;
+    if (parentNode == nullptr) {
+        ui->treeWidget->insertTopLevelItem(0,subItem);
+    }
 }
 
 QTreeWidget* MainWindow::getTreeWidget()

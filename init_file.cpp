@@ -46,8 +46,8 @@ bool Init_file::File_MySQLInit()
     editList->append("初始化会员卡信息完成");
     _Init->create_Consume_Logs();
     editList->append("初始化会员消费信息完成");
-    _Init->create_curCard_view();
-    editList->append("初始化会员视图信息完成");
+    // _Init->create_curCard_view();
+    // editList->append("初始化会员视图信息完成");
     editList->close();
     delete editList;
     return _mysql->execute_bool("select *from Customers");

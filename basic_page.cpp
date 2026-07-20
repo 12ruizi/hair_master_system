@@ -12,6 +12,7 @@ basic_page::~basic_page()
 {
     delete ui;
 }
-void basic_page:: onPageShow(){}
+void basic_page:: onPageShow(){
+}
 // 虚函数：当页面被隐藏时调用
 void basic_page::onPageHide(){}
